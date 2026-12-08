@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIを味方に、選ばれる派遣スタッフへ｜株式会社UX-HATCH</title>
+<style>
+:root{--bg:#fffdf8;--bg2:#eef6ff;--tx:#233048;--mu:#66748b;--nv:#1f4f99;--bl:#4a90e2;--or:#ff9f5a;--yl:#ffe08a;--gr:#58c49a;--ln:#e3eaf4;--cd:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121b2b;--bg2:#17243a;--tx:#e8eef8;--mu:#a3b2c8;--nv:#9cc3f5;--bl:#6fa8e8;--ln:#2c3e5a;--cd:#1b2a44}}
+:root[data-theme="dark"]{--bg:#121b2b;--bg2:#17243a;--tx:#e8eef8;--mu:#a3b2c8;--nv:#9cc3f5;--bl:#6fa8e8;--ln:#2c3e5a;--cd:#1b2a44}
+html{scroll-behavior:smooth;scroll-padding-top:60px;height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;overflow-x:hidden}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:60px 0}section.alt{background:var(--bg2)}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.4;margin:.2em 0;color:var(--nv)}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yl) 62%)}
+h2{font-size:clamp(22px,4vw,30px);color:var(--nv);margin:0 0 6px;line-height:1.5}
+h3{font-size:17px;margin:4px 0;color:var(--nv)}
+.lead{color:var(--mu);margin:0 0 24px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;background:var(--yl);color:#5a4300;border-radius:99px;padding:1px 12px;margin-bottom:8px}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ln)}
+nav .w{display:flex;gap:2px 8px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;font-size:14px;align-items:center}
+nav b{color:var(--nv);margin-right:auto}nav a{color:var(--tx);text-decoration:none;padding:3px 10px;border-radius:99px}nav a:hover{background:var(--bg2)}
+.hero{padding:44px 0 50px;background:linear-gradient(160deg,var(--bg2),var(--bg))}
+.hero .w{display:grid;gap:24px;grid-template-columns:1.2fr 1fr;align-items:center}
+.pills{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.pill{background:var(--cd);border:2px solid var(--ln);border-radius:20px;padding:10px 18px}
+.pill .big{font-size:34px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:20px;box-shadow:0 4px 14px rgba(40,80,140,.07);transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.ic{font-size:30px;line-height:1}
+.big{font-size:clamp(38px,8vw,54px);font-weight:800;color:var(--nv);line-height:1.15}
+.big small{font-size:.4em}
+.note{font-size:12.5px;color:var(--mu);line-height:1.65;margin:8px 0 0}
+.warn{background:#fff4d6;color:#6b4e00;border-radius:14px;padding:10px 16px;font-size:13.5px;margin:16px 0}
+.lv{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:l}
+.lv .card{position:relative}
+.lv .card:nth-child(1){border-top:6px solid var(--gr)}.lv .card:nth-child(2){border-top:6px solid var(--bl)}.lv .card:nth-child(3){border-top:6px solid var(--or)}
+.lv dl{margin:8px 0 0;font-size:14px}.lv dt{font-weight:700;color:var(--nv);font-size:12.5px;margin-top:8px}.lv dd{margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{font:inherit;font-size:14.5px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;padding:5px 14px;cursor:pointer}
+.chips button[aria-selected="true"]{background:var(--bl);border-color:var(--bl);color:#fff}
+.job{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.job div{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:14px;font-size:14.5px}.job b{display:block;color:var(--bl);font-size:12.5px}
+.bar{display:flex;height:34px;border-radius:99px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;width:0;transition:width 1.2s ease}
+.c1{background:#1f4f99}.c2{background:#4a90e2}.c3{background:#8dbdf2}.c4{background:#c3ccda}.c5{background:#ff9f5a}
+.lg{list-style:none;padding:0;margin:12px 0;display:grid;gap:4px;font-size:14px}
+.lg li{display:flex;gap:8px;align-items:center}.lg s{width:14px;height:14px;border-radius:50%;flex:none;text-decoration:none}
+.tr{border-radius:99px;margin:4px 0;height:26px;background:var(--bg2)}
+.tr span{display:flex;align-items:center;height:100%;padding:0 12px;font-size:12.5px;color:#fff;border-radius:99px;white-space:nowrap;width:0;transition:width 1.2s ease}
+.b{background:#8896ad}.a{background:var(--or)}
+.row{margin:16px 0}.row p{margin:0}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps .card b{display:inline-block;background:var(--bl);color:#fff;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;margin-bottom:6px}
+.cta{background:linear-gradient(135deg,#2f6fc5,#4a90e2);color:#fff;border-radius:28px;padding:34px 28px}
+.cta h2{color:#fff}.cta .btn{display:inline-block;background:#fff;color:#1f4f99;font-weight:700;padding:11px 24px;border-radius:99px;text-decoration:none}
+footer{padding:28px 0;font-size:13px;color:var(--mu)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.fl{animation:fl 4s ease-in-out infinite}.fl2{animation:fl 5s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translateY(-9px)}}
+@media(max-width:700px){.hero .w{grid-template-columns:1fr}section{padding:44px 0}nav b{width:100%}}
+#sp{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;z-index:30;pointer-events:none}#sp i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--or))}#spt{position:fixed;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;font:700 11px/1 monospace;letter-spacing:.08em;color:var(--mu);background:var(--bg);border:1px solid var(--ln);border-radius:99px;padding:6px 10px;pointer-events:none}.sc{font-size:12px;letter-spacing:.2em;color:var(--mu);animation:bn 1.6s ease-in-out infinite}@keyframes bn{50%{transform:translateY(6px)}}.hw{display:inline-block;opacity:0;transform:translateY(.7em);animation:hw .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.045s + .1s)}@keyframes hw{to{opacity:1;transform:none}}.rv h2{display:table;background:linear-gradient(transparent 68%,rgba(255,224,138,.6) 68%) no-repeat 0 0/0 100%;transition:background-size .9s .3s}.rv.in h2{background-size:100% 100%}#box{position:relative;height:280px;border-radius:24px;background:var(--bg2);border:2px dashed var(--ln);overflow:hidden;touch-action:none}#box .ch{position:absolute;left:0;top:0;padding:8px 16px;border-radius:99px;font-weight:700;font-size:15px;color:#233048;cursor:grab;user-select:none;touch-action:none;white-space:nowrap}#box.st{height:auto;display:flex;flex-wrap:wrap;gap:8px;padding:16px}#box.st .ch{position:static}.chipb{margin-top:12px;font:inherit;font-size:14px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);border-radius:99px;padding:5px 16px;cursor:pointer}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hw{opacity:1!important;transform:none!important}.rv h2{background-size:100% 100%}}
+</style></head><body><div id="sp"><i></i></div><div id="spt">SCROLL 000%</div>
+<nav><div class="w"><b>UX-HATCH</b><a href="#results">研修実績</a><a href="#curriculum">研修内容</a><a href="#jobs">職種別</a><a href="#survey">受講者の声</a><a href="#cases">改善事例</a></div></nav>
+
+<header class="hero"><div class="w">
+<div><span class="tag">派遣会社さま向け 研修のご案内</span>
+<h1>AIを味方に、<br><em>選ばれる派遣スタッフ</em>へ。</h1>
+<p class="lead">AIの基本から、仕事での使い方、業務の自動化まで。派遣職種や今の教育制度に合わせて、実践型の研修をご提案します。<br><small>株式会社UX-HATCH｜法人向け生成AI・DX研修</small></p>
+<div class="pills"><div class="pill"><div class="big"><span data-n="200">200</span><small>件以上</small></div>累計研修実績</div><div class="pill"><div class="big"><span data-n="170">170</span><small>種以上</small></div>研修カリキュラム</div></div>
+<p class="note">当社全体の実績です（人材派遣会社向けに限定した実績ではありません）。</p><p class="sc">SCROLL TO HATCH ↓</p></div>
+<svg viewBox="0 0 320 260" role="img" aria-label="イメージ図：パソコンとAIの吹き出し" style="width:100%;max-width:380px;justify-self:center">
+<ellipse cx="160" cy="235" rx="120" ry="12" fill="#4a90e2" opacity=".15"/>
+<g class="fl"><rect x="60" y="90" width="200" height="124" rx="14" fill="#fff" stroke="#4a90e2" stroke-width="5"/><rect x="76" y="106" width="168" height="92" rx="8" fill="#eef6ff"/>
+<rect x="90" y="120" width="90" height="10" rx="5" fill="#4a90e2"/><rect x="90" y="140" width="130" height="8" rx="4" fill="#b8d3f5"/><rect x="90" y="156" width="110" height="8" rx="4" fill="#b8d3f5"/><circle cx="220" cy="178" r="10" fill="#58c49a"/><path d="M215 178l4 4 7-8" stroke="#fff" stroke-width="3" fill="none"/>
+<rect x="40" y="214" width="240" height="12" rx="6" fill="#4a90e2"/></g>
+<g class="fl2"><path d="M230 20h70a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14h-40l-18 16 2-16h-14a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14z" fill="#ff9f5a"/><circle cx="245" cy="52" r="5" fill="#fff"/><circle cx="265" cy="52" r="5" fill="#fff"/><circle cx="285" cy="52" r="5" fill="#fff"/></g>
+<g class="fl"><path d="M40 40l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffe08a"/><path d="M110 18l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#58c49a"/></g></svg>
+</div></header>
+
+<section id="results" data-ev="view_training_results"><div class="w rv">
+<span class="tag">当社全体の実績</span><h2>これまでの研修実績</h2>
+<p class="lead">いろいろな業界・職種の研修を行ってきました。</p>
+<div class="grid">
+<div class="card"><div class="ic">🏢</div><div class="big"><span data-n="200">200</span><small>件以上</small></div>累計研修実績</div>
+<div class="card"><div class="ic">📚</div><div class="big"><span data-n="170">170</span><small>種以上</small></div>研修カリキュラム</div>
+<div class="card"><div class="ic">👥</div><div class="big"><span data-n="431">431</span><small>名</small></div>延べ受講者数<p class="note">※2026年3月～12月実績</p></div>
+<div class="card"><div class="ic">📝</div><div class="big"><span data-n="1398">1,398</span><small>件</small></div>延べアンケート回答<p class="note">※2026年3月～12月実績</p></div>
+</div></div></section>
+
+<section id="curriculum" class="alt"><div class="w rv">
+<span class="tag">研修ジャンル（提供候補）</span><h2>どんなことを学べる？</h2>
+<p class="lead">170種以上のカリキュラムの中から、派遣スタッフの教育に使いやすいジャンルです。</p>
+<div class="grid">
+<div class="card"><div class="ic">🛡️</div><h3>AIの基本と安全な使い方</h3>操作・指示文・情報管理・回答の確認</div>
+<div class="card"><div class="ic">✉️</div><h3>事務の効率化</h3>メール・議事録・報告書・資料作成</div>
+<div class="card"><div class="ic">📊</div><h3>Excel・データ活用</h3>データ整理・関数・集計・比較</div>
+<div class="card"><div class="ic">🤝</div><h3>営業活動への活用</h3>情報収集・提案資料・顧客情報の整理</div>
+<div class="card"><div class="ic">☁️</div><h3>Google Workspace</h3>クラウド文書・表計算・情報共有</div>
+<div class="card"><div class="ic">🔍</div><h3>業務改善の進め方</h3>業務の棚卸し・AI活用の設計</div>
+<div class="card"><div class="ic">⚙️</div><h3>自動化・アプリづくり</h3>定型処理の自動化・業務アプリの試作</div><div class="card"><div class="ic">📣</div><h3>SNS・マーケティング</h3>広告文・構成案・レポートの読解・施策の設計</div>
+</div>
+
+
+<h2 style="margin-top:46px">派遣会社さま向けの研修プラン例</h2>
+<p class="lead">全員が順番に受ける必要はありません。スタッフのスキルや目的に合わせて選べます。</p>
+<div class="lv">
+<div class="card"><span class="tag">基礎編</span><h3>🌱 まずは安全に使えるように</h3><dl><dt>対象</dt><dd>AI未経験・初心者</dd><dt>学ぶこと</dt><dd>基本操作・指示文・情報管理・回答確認</dd><dt>演習例</dt><dd>指示文づくり・回答の比べ読み</dd><dt>ゴール</dt><dd>適切に指示し、回答を確認できる</dd></dl></div>
+<div class="card"><span class="tag">実践編</span><h3>🚀 毎日の仕事に取り入れる</h3><dl><dt>対象</dt><dd>基本操作がわかる人</dd><dt>学ぶこと</dt><dd>Excel・文章作成・情報整理・資料作成</dd><dt>演習例</dt><dd>データ集計・報告書・資料作成</dd><dt>ゴール</dt><dd>担当業務でAI活用を実践できる</dd></dl></div>
+<div class="card"><span class="tag">応用編</span><h3>🔧 仕組みから改善する</h3><dl><dt>対象</dt><dd>実務でAIを使っている人</dd><dt>学ぶこと</dt><dd>業務フロー設計・自動化・アプリ構築</dd><dt>演習例</dt><dd>改善フローの設計・自動化の試作</dd><dt>ゴール</dt><dd>改善の仕組みを設計・試作できる</dd></dl></div>
+</div>
+
+<h2 style="margin-top:46px">もうひとつの選び方：社員が「教えられる人」に</h2><span class="tag">提案例</span><p class="lead">登録中の派遣社員に受講してもらう形だけでなく、派遣会社の社員が学び、派遣社員へ直接指導できる体制づくりも選べます。</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card"><div class="ic">🧑‍🎓</div><h3>これまでの形：派遣社員が受講</h3>登録している派遣社員に、研修を受けてもらう。</div><div class="card" style="border:2px solid var(--or)"><div class="ic">🧑‍🏫</div><h3>こんな選択も：社員が受講</h3>営業・コーディネーター・教育担当などの社員が学び、日々の相談対応や派遣社員への直接指導に生かす。<ul style="margin:8px 0 0;padding-left:1.2em;font-size:14.5px"><li>派遣社員に直接指導できる社員を増やす</li><li>職種別の活用方法を、社内で共有・蓄積</li><li>派遣先ごとのルールを踏まえて案内できる</li><li>社員と派遣社員、両方の受講も組み合わせ可能</li></ul></div></div><h3 style="margin-top:28px">今の教育にプラスするだけ</h3>
+<div class="grid">
+<div class="card">💻 PC・Excel研修<br><small>＋ AIで関数作成・集計</small></div><div class="card">📞 営業スキル研修<br><small>＋ AIで情報収集・提案資料</small></div><div class="card">🎓 キャリアアップ研修<br><small>＋ AIの基礎・安全活用</small></div><div class="card">🤖 既存のAI基礎研修<br><small>＋ 実務活用・自動化</small></div></div>
+
+</div></section>
+
+<section id="jobs" data-ev="view_job_examples"><div class="w rv">
+<span class="tag">研修提案例</span><h2>職種ごとの活用イメージ</h2>
+<p class="lead">気になる職種を選んでください。</p>
+<div class="chips" role="tablist" id="chips"></div>
+<div class="job" id="job" aria-live="polite"></div>
+
+</div></section>
+
+<section id="survey" class="alt" data-ev="view_survey_results"><div class="w rv">
+<span class="tag">複数研修の横断集計</span><h2>受講者のアンケート</h2>
+<p class="lead">「仕事で使えそう」「自信がついた」という声が多く集まりました。</p><p class="note" style="margin:-16px 0 20px">※2026年3月～12月実績</p>
+<div class="grid">
+<div class="card"><div class="ic">💼</div><div class="big"><span data-n="95.5" data-d="1">95.5</span><small>%</small></div>実務で活用できそう<p class="note">105／110回答。</p></div>
+<div class="card"><div class="ic">💪</div><div class="big"><span data-n="86.3" data-d="1">86.3</span><small>%</small></div>活用イメージ・自信が高まった<p class="note">69／80回答。該当設問で5段階評価の4・5を選んだ割合。</p></div>
+<div class="card"><div class="ic">⚖️</div><div class="big"><span data-n="87" data-d="1">87.0</span><small>%</small></div>座学と実践のバランスが適切<p class="note">180／207回答。</p></div>
+<div class="card"><div class="ic">😊</div><div class="big"><span data-n="79.3" data-d="1">79.3</span><small>%</small></div>講座全体に満足<p class="note">146／184回答。5段階評価の4・5相当。</p></div>
+</div>
+
+
+<div style="margin-top:44px"><span class="tag">個別実績｜4社合同AI活用研修</span><h2>学んだあと、仕事で使い始めています</h2>
+<div class="card"><div class="big"><span data-n="71.7" data-d="1">71.7</span><small>%</small></div>すでに仕事で使い始めている（33／46回答）
+<div class="bar" id="bar" role="img" aria-label="回答内訳：使い始めている71.7%、1〜2週間以内8.7%、1か月以内2.2%、時期未定15.2%、まだイメージ未定2.2%"><i class="c1" data-w="71.7"></i><i class="c2" data-w="8.7"></i><i class="c3" data-w="2.2"></i><i class="c4" data-w="15.2"></i><i class="c5" data-w="2.2"></i></div>
+<ul class="lg"><li><s class="c1"></s>すでに使い始めている：33件（71.7%）</li><li><s class="c2"></s>1～2週間以内に使う予定：4件（8.7%）</li><li><s class="c3"></s>1か月以内に使う予定：1件（2.2%）</li><li><s class="c4"></s>時期未定だが、いずれ使いたい：7件（15.2%）</li><li><s class="c5"></s>使うイメージがまだ持てない：1件（2.2%）</li></ul>
+<p class="note">補足（累積値）：活用中または1か月以内に活用予定 82.6%（38／46）／活用中または今後活用する意向あり 97.8%（45／46）。</p></div></div>
+</div></section>
+
+<section id="cases" data-ev="view_case_studies"><div class="w rv">
+<span class="tag">受講者が報告した事例</span><h2>仕事が変わった事例</h2>
+
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card"><div class="ic">⏱️</div><h3>CASE 01｜資料作成が約60分短縮</h3><b>建設業・バックオフィス</b><br>PowerPointの資料作成に学んだ内容を活用し、約60分短縮できたとの回答。
+<p class="note"><b>派遣会社向けの応用例（提案）：</b>事務・営業職の資料作成や情報整理の教育に。</p></div>
+<div class="card"><div class="ic">🧩</div><h3>CASE 02｜自分で作ったアプリが2事業部へ</h3><b>不動産業・営業部門</b><br>受講者自身がAIでデジタルボードアプリを構築し、営業部と土地開発事業部に導入。営業部内の確認作業が減ったとの回答。
+<p class="note"><b>派遣会社向けの応用例（提案）：</b>派遣先のルール・権限の範囲で、改善の仕組みを試作できる人材の育成に。</p></div></div>
+
+
+<div style="margin-top:46px"><span class="tag">受講者回答の見込み｜実測値ではありません</span><h2>「ここまで短くできるかも」</h2>
+<p class="lead">研修を通じて受講者が見つけた削減見込みです。</p>
+<div class="card" id="est">
+<div class="row"><p>🔎 <b>媒体情報の収集</b>（約83%短縮の見込み）</p><div class="tr"><span class="b" data-w="66.7">従来 60分</span></div><div class="tr"><span class="a" data-w="11.1" style="min-width:170px">AI活用後の見込み 10分</span></div></div>
+<div class="row"><p>🧾 <b>請求書作成</b>（50%短縮の見込み）</p><div class="tr"><span class="b" data-w="66.7">従来 60分</span></div><div class="tr"><span class="a" data-w="33.3" style="min-width:170px">AI活用後の見込み 30分</span></div></div>
+<div class="row"><p>📑 <b>PowerPoint資料作成</b>（約67%短縮の見込み）</p><div class="tr"><span class="b" data-w="100">従来 90分</span></div><div class="tr"><span class="a" data-w="33.3" style="min-width:170px">AI活用後の見込み 30分</span></div></div>
+<p class="note">※受講者が回答した業務時間の削減見込みであり、実測値ではありません。効果を保証するものではありません。</p></div></div>
+</div></section>
+
+<section class="alt"><div class="w rv"><h2>選ばれる理由（当社の研修の特徴）</h2>
+<div class="grid"><div class="card"><div class="ic">🧭</div>170種以上から、業界・職種・業務に合わせて提案</div><div class="card"><div class="ic">🪜</div>基礎から応用まで、習熟度に合わせた教育</div><div class="card"><div class="ic">🛠️</div>実務を想定した演習で、研修後の活用を見据える</div><div class="card"><div class="ic">🔒</div>情報管理・個人情報・回答確認など安全な活用</div></div>
+
+<h2 style="margin-top:44px">ご相談の流れ（例）</h2>
+<div class="steps"><div class="card"><b>1</b><br>派遣職種・対象者・今の教育制度を確認</div><div class="card"><b>2</b><br>目的・習熟度に合う研修内容を提案</div><div class="card"><b>3</b><br>時間・形式・費用を調整</div><div class="card"><b>4</b><br>研修の実施</div></div>
+<p class="note">導入の流れの例です。正式な条件は個別にご案内します。</p></div></section>
+
+<section id="contact"><div class="w rv"><div class="cta">
+<h2>貴社の派遣職種・教育制度に合わせた研修をご提案します。</h2>
+<p>研修内容・実施方法・費用をご案内します。ご関心がございましたら、ご案内に記載の担当者までご連絡ください。15分程度のオンライン説明で、貴社に合わせた導入案をご紹介します。</p>
+
+<a class="btn" href="#contact" data-click="click_consultation">ご相談について</a>
+</div></div></section>
+
+<footer><div class="w"><b>株式会社UX-HATCH</b>｜法人向け生成AI・DX研修<br>〒542-0076 大阪市中央区難波5-1-60 なんばスカイオ 27F<br>TEL：<a href="tel:0669498378" style="color:inherit">06-6949-8378</a><br>※掲載の実績・アンケートは当社全体のもので、人材派遣会社向けの導入実績ではありません。イラストはイメージ図です。</div></footer>
+
+<script>
+(function(){
+var dl=window.dataLayer=window.dataLayer||[],q=new URLSearchParams(location.search),
+src={utm_source:q.get('utm_source'),utm_campaign:q.get('utm_campaign'),utm_content:q.get('utm_content')};
+function send(n){if(typeof window.gtag==='function'){try{gtag('event',n,src)}catch(e){}}else{dl.push(Object.assign({event:n},src))}}
+send('page_view_lp');
+var J=[["一般事務・営業事務","文書作成・集計・データ処理","メール作成・Excel関数・報告書作成","AIを活用した事務処理"],["経理事務","請求書・数値管理・照合","集計補助・データ照合・差異確認","数値処理・確認業務の効率化"],["営業","顧客調査・商談・提案","情報収集・提案資料・商談記録整理","情報処理・提案資料作成"],["コールセンター・CS","顧客対応・問い合わせ管理","応対記録・FAQ・回答文の下書き","情報整理・対応支援"],["販売・接客","商品理解・情報共有","商品情報の整理・接客資料・マニュアル作成","情報の整理・活用"],["技術・IT","技術資料・プログラム・業務改善","技術文書・プログラム作成支援・自動化","技術業務へのAI活用"],["製造・物流","作業記録・報告・管理業務","報告書・手順書・集計・業務記録の整理","記録・管理業務の効率化"]];
+var ch=document.getElementById('chips'),jb=document.getElementById('job');
+function show(i){[].forEach.call(ch.children,function(b,k){b.setAttribute('aria-selected',k===i)});var r=J[i];
+jb.innerHTML='<div><b>想定業務</b>'+r[1]+'</div><div><b>研修で扱う活用例</b>'+r[2]+'</div><div><b>目指すスキル</b>'+r[3]+'</div>'}
+J.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=r[0];b.onclick=function(){show(i)};ch.appendChild(b)});show(0);
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function count(el){var t=parseFloat(el.dataset.n),d=+el.dataset.d||0;if(rm)return;var s=null;
+function f(ts){s=s||ts;var p=Math.min((ts-s)/1200,1),v=t*(1-Math.pow(1-p,3));el.textContent=d?v.toFixed(d):Math.round(v).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function grow(el){el.querySelectorAll('[data-w]').forEach(function(x){x.style.width=x.dataset.w+'%'})}
+if(rm){document.querySelectorAll('[data-w]').forEach(function(x){x.style.width=x.dataset.w+'%'})}
+var seen={};
+function io(cb,th){if(!('IntersectionObserver' in window))return null;return new IntersectionObserver(cb,{threshold:th})}
+var o1=io(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);grow(e.target);o1.unobserve(e.target)}})},.15);
+var o2=io(function(es){es.forEach(function(e){var n=e.target.dataset.ev;if(e.isIntersecting&&n&&!seen[n]){seen[n]=1;send(n)}})},.3);
+if(o1){document.querySelectorAll('.rv').forEach(function(e){o1.observe(e)})}else{document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')});document.querySelectorAll('[data-w]').forEach(function(x){x.style.width=x.dataset.w+'%'})}
+if(o2){document.querySelectorAll('[data-ev]').forEach(function(e){o2.observe(e)})}
+document.querySelectorAll('.hero [data-n]').forEach(count);(function(){var h=document.querySelector('.hero h1'),n=0;function sp(nd){[].slice.call(nd.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split('').forEach(function(ch){var s=document.createElement('span');s.className='hw';s.style.setProperty('--i',n++);s.textContent=ch;f.appendChild(s)});nd.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR')sp(c)})}if(h&&!rm){h.setAttribute('aria-label',h.textContent);sp(h)}var sb=document.querySelector('#sp i'),st=document.getElementById('spt'),sv=document.querySelector('.hero svg');function sc(){var m=document.documentElement.scrollHeight-innerHeight,p=m>0?Math.min(100,Math.round(scrollY/m*100)):0;sb.style.width=p+'%';st.textContent='SCROLL '+('00'+p).slice(-3)+'%';if(sv&&!rm)sv.style.transform='translateY('+Math.min(scrollY*.08,40)+'px)'}addEventListener('scroll',sc,{passive:true});sc();var bx=document.getElementById('box');if(!bx)return;var Ws=['基礎','実践','応用','Excel','資料作成','情報整理','安全活用','自動化','営業','事務','経理','CS','製造・物流'],cl=['#bcd9fa','#bfeadb','#ffd4b0','#ffe9a8','#d9e4f5'],ps=[],dr=null,vis=true;Ws.forEach(function(w,i){var e=document.createElement('div');e.className='ch';e.textContent=w;e.style.background=cl[i%5];bx.appendChild(e);ps.push({e:e,x:0,y:0,vx:0,vy:0})});if(rm){bx.className='st';document.getElementById('shuf').hidden=true;return}function rs(){var W=bx.clientWidth;ps.forEach(function(p){p.w=p.e.offsetWidth;p.h=p.e.offsetHeight;p.x=Math.random()*(W-p.w);p.y=-Math.random()*300-40;p.vx=(Math.random()-.5)*6;p.vy=0})}rs();document.getElementById('shuf').onclick=rs;if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(bx)}function lp(){var W=bx.clientWidth,H=bx.clientHeight;if(vis)ps.forEach(function(p){if(p!==dr){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;if(p.x<0){p.x=0;p.vx*=-.6}if(p.x>W-p.w){p.x=W-p.w;p.vx*=-.6}if(p.y>H-p.h){p.y=H-p.h;p.vy*=-.5;p.vx*=.92;if(Math.abs(p.vy)<1)p.vy=0}}p.e.style.transform='translate('+p.x+'px,'+p.y+'px)'});requestAnimationFrame(lp)}ps.forEach(function(p){var ox,oy,lx,ly;p.e.addEventListener('pointerdown',function(ev){dr=p;p.e.setPointerCapture(ev.pointerId);var r=bx.getBoundingClientRect();ox=ev.clientX-r.left-p.x;oy=ev.clientY-r.top-p.y;lx=ev.clientX;ly=ev.clientY;p.vx=p.vy=0});p.e.addEventListener('pointermove',function(ev){if(dr!==p)return;var r=bx.getBoundingClientRect();p.x=Math.max(0,Math.min(bx.clientWidth-p.w,ev.clientX-r.left-ox));p.y=Math.max(-100,Math.min(bx.clientHeight-p.h,ev.clientY-r.top-oy));p.vx=(ev.clientX-lx)*.8;p.vy=(ev.clientY-ly)*.8;lx=ev.clientX;ly=ev.clientY});function up(){if(dr===p)dr=null}p.e.addEventListener('pointerup',up);p.e.addEventListener('pointercancel',up)});lp()})();
+document.querySelectorAll('[data-click]').forEach(function(el){el.addEventListener('click',function(){send(el.dataset.click)})});
+})();
+</script>
+</body></html>
